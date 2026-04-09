@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login - SQL injection demo</title>
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --card: #fff;
+      --text: #1a1d21;
+      --muted: #5c6370;
+      --border: #d8dce3;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --warn: #b45309;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.75rem 1.5rem;
+      box-shadow: 0 8px 24px rgba(0,0,0,.06);
+    }
+    h1 {
+      margin: 0 0 .35rem;
+      font-size: 1.35rem;
+      font-weight: 600;
+    }
+    .sub {
+      margin: 0 0 1.25rem;
+      font-size: .875rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    label {
+      display: block;
+      font-size: .8rem;
+      font-weight: 500;
+      margin-bottom: .35rem;
+      color: var(--muted);
+    }
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: .55rem .65rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+    input:focus {
+      outline: 2px solid rgba(37, 99, 235, .35);
+      outline-offset: 1px;
+    }
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+      margin-top: .25rem;
+    }
+    button {
+      width: 100%;
+      padding: .6rem .75rem;
+      font-size: .9rem;
+      font-weight: 600;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-vuln {
+      background: #fef3c7;
+      color: var(--warn);
+      border: 1px solid #fcd34d;
+    }
+    .btn-vuln:hover { background: #fde68a; }
+    .btn-ok {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-ok:hover { background: var(--accent-hover); }
+    .btn-orm {
+      background: #e0e7ff;
+      color: #3730a3;
+      border: 1px solid #a5b4fc;
+    }
+    .btn-orm:hover { background: #c7d2fe; }
+    .note {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: .78rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Sign in</h1>
+    <form method="post" action="#" id="login-form">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="text" autocomplete="username" required placeholder="test@example.com">
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+
+      <div class="actions">
+        <button type="submit" class="btn-vuln" formaction="/login-vulnerable" formmethod="post">Login (Vulnerable)</button>
+        <button type="submit" class="btn-ok" formaction="/login-secure" formmethod="post">Login (Secure - raw SQL)</button>
+        <button type="submit" class="btn-orm" formaction="/login-sequelize" formmethod="post">Login (Secure - Sequelize)</button>
+      </div>
+    </form>
+  </div>
+</body>
+</html>
